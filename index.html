@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur Frais Kilométriques 2025 - Barème Officiel Impôts</title>
+    <meta name="description" content="Calculez vos frais kilométriques 2025 avec le barème officiel. Optimisez votre déclaration d'impôts en comparant frais réels vs déduction 10%.">
+    <meta name="keywords" content="frais kilométriques, barème kilométrique 2025, impôts, frais réels, déclaration revenus">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root {
+            /* Color Palette */
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #00f2fe;
+            --success: #43e97b;
+            --warning: #f5576c;
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+            
+            /* Gradients */
+            --bg-gradient: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #4c1d95);
+            --card-gradient: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            --text-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --btn-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            
+            /* Spacing & Radius */
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Animations */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(79, 172, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); }
+        }
+
+        /* Layout Structure */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--glass-shadow);
+            margin-top: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 968px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
+            .container { padding: 20px; }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-gradient);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-header i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="number"], 
+        input[type="text"],
+        select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 12px 15px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            appearance: none;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        /* Vehicle Selector */
+        .vehicle-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .vehicle-option {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .vehicle-option input {
+            display: none;
+        }
+
+        .vehicle-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .vehicle-content i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .vehicle-content span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .vehicle-option input:checked + .vehicle-content {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .vehicle-option input:checked + .vehicle-content i,
+        .vehicle-option input:checked + .vehicle-content span {
+            color: white;
+        }
+
+        /* Toggles */
+        .toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            margin-top: 20px;
+        }
+
+        .toggle-label {
+            font-weight: 500;
+        }
+        .toggle-sub {
+            font-size: 0.8rem;
+            color: var(--success);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.1);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--success); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* KPI Results */
+        .kpi-section {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 20px;
+        }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .kpi-value-main {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: var(--text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mini-kpi {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .mini-kpi .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .mini-kpi .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* Chart Section */
+        .chart-container {
+            margin-top: 20px;
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+
+        /* Comparison & Info */
+        .info-card {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+        }
+
+        .comparison-bar-container {
+            margin-top: 10px;
+        }
+        .comparison-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .progress-bg {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--btn-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .btn-outline:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+        
+        /* Helper text tooltip */
+        .tooltip-icon {
+            margin-left: 5px;
+            cursor: help;
+            color: var(--accent);
+        }
+
+        /* Utility */
+        .text-success { color: var(--success) !important; }
+        .text-warning { color: var(--warning) !important; }
+        .hidden { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-calculator"></i> Frais Kilométriques</h1>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">Calculateur optimisé pour la déclaration 2025</p>
+            <span class="badge">Revenus 2024</span>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-car-side"></i> Paramètres du véhicule
+                </div>
+
+                <form id="calculatorForm" onsubmit="event.preventDefault();">
+                    
+                    <label>Type de véhicule</label>
+                    <div class="vehicle-selector">
+                        <label class="vehicle-option">
+                            <input type="radio" name="vehicleType" value="car" checked onchange="updateFormUI()">
+                            <div class="vehicle-content">
+                                <i class="fa-solid fa-car"></i>
+                                <span>Voiture</span>
+                            </div>
+                        </label>
+                        <label class="vehicle-option">
+                            <input type="radio" name="vehicleType" value="moto_big" onchange="updateFormUI()">
+                            <div class="vehicle-content">
+                                <i class="fa-solid fa-motorcycle"></i>
+                                <span>Moto >50cc</span>
+                            </div>
+                        </label>
+                        <label class="vehicle-option">
+                            <input type="radio" name="vehicleType" value="moto_small" onchange="updateFormUI()">
+                            <div class="vehicle-content">
+                                <i class="fa-solid fa-moped"></i>
+                                <span>Cyclo</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="cvGroup">
+                        <label for="fiscalCV">Puissance Fiscale (CV)</label>
+                        <div class="input-wrapper">
+                            <select id="fiscalCV" onchange="calculate()">
+                                </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="distance">Distance annuelle parcourue</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="distance" placeholder="Ex: 15 000" inputmode="numeric" oninput="formatInputDistance(this)" onkeyup="calculate()">
+                            <span class="input-suffix">km</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="daysWorked">Jours travaillés (Optionnel) <i class="fa-regular fa-circle-question tooltip-icon" title="Utilisé pour calculer la moyenne journalière"></i></label>
+                        <div class="input-wrapper">
+                            <input type="number" id="daysWorked" value="220" onchange="calculate()" onkeyup="calculate()">
+                            <span class="input-suffix">jours</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Revenu Net Imposable (Optionnel)</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="salary" placeholder="Pour comparer avec les 10%" inputmode="numeric" oninput="formatInputMoney(this)" onkeyup="calculate()">
+                            <span class="input-suffix">€</span>
+                        </div>
+                        <small style="font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 5px;">
+                            Sert uniquement à comparer les frais réels vs la déduction forfaitaire de 10%.
+                        </small>
+                    </div>
+
+                    <div class="toggle-container">
+                        <div>
+                            <div class="toggle-label">Véhicule Électrique</div>
+                            <div class="toggle-sub">Bonus de +20% appliqué</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="isElectric" onchange="calculate()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-chart-pie"></i> Résultat de la déduction
+                </div>
+
+                <div class="kpi-section">
+                    <div class="kpi-title">Montant déductible (Frais Réels)</div>
+                    <div class="kpi-value-main" id="resultAmount">0,00 €</div>
+                    <div id="rateApplied" style="color: var(--accent); font-size: 0.9rem;">Taux appliqué : -</div>
+                </div>
+
+                <div id="comparisonSection" class="info-card hidden" style="margin-bottom: 20px; border-left: 3px solid var(--accent);">
+                    <div class="comparison-text">
+                        <span>Frais Réels: <strong id="compReal" class="text-success">0 €</strong></span>
+                        <span>10% Forfaitaire: <strong id="compStandard">0 €</strong></span>
+                    </div>
+                    <div class="comparison-bar-container">
+                        <div class="progress-bg">
+                            <div id="savingsBar" class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div id="recommendation" style="margin-top: 10px; font-weight: 600;"></div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="mini-kpi">
+                        <span class="label">Moyenne mensuelle</span>
+                        <div class="value" id="monthlyAvg">-</div>
+                    </div>
+                    <div class="mini-kpi">
+                        <span class="label">Moyenne journalière</span>
+                        <div class="value" id="dailyAvg">-</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-circle-info"></i> 
+                    <strong>Note importante :</strong> Conservez tous vos justificatifs pendant 3 ans. Si la distance domicile-travail > 40km, seuls 40km sont pris en compte sauf circonstances particulières.
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-outline" onclick="shareResult()">
+                        <i class="fa-solid fa-share-nodes"></i> Partager
+                    </button>
+                    <button class="btn btn-primary" onclick="downloadPDF()">
+                        <i class="fa-solid fa-file-pdf"></i> Télécharger PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Calculateur Indépendant. Basé sur le barème officiel de l'administration fiscale.</p>
+            <p style="margin-top: 5px; opacity: 0.5;">Données traitées localement. Aucune information n'est envoyée sur un serveur.</p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * CONFIGURATION & CONSTANTS
+         * Official 2025 Tax Scale (Based on 2024 income)
+         */
+        
+        // CV Configuration per vehicle type
+        const CV_OPTIONS = {
+            car: [
+                { value: '3', label: '3 CV ou moins' },
+                { value: '4', label: '4 CV' },
+                { value: '5', label: '5 CV' },
+                { value: '6', label: '6 CV' },
+                { value: '7', label: '7 CV ou plus' }
+            ],
+            moto_big: [
+                { value: '1', label: '1 ou 2 CV' },
+                { value: '3', label: '3, 4, 5 CV' },
+                { value: '5', label: 'Plus de 5 CV' }
+            ],
+            moto_small: [] // No CV selection for <50cc
+        };
+
+        // Official Math Logic
+        const TAX_RATES = {
+            car: {
+                '3': { bracket1: 0.529, bracket2_fix: 1065, bracket2_rate: 0.316, bracket3: 0.370 },
+                '4': { bracket1: 0.606, bracket2_fix: 1330, bracket2_rate: 0.340, bracket3: 0.407 },
+                '5': { bracket1: 0.636, bracket2_fix: 1395, bracket2_rate: 0.357, bracket3: 0.427 },
+                '6': { bracket1: 0.665, bracket2_fix: 1457, bracket2_rate: 0.374, bracket3: 0.447 },
+                '7': { bracket1: 0.697, bracket2_fix: 1515, bracket2_rate: 0.394, bracket3: 0.470 }
+            },
+            moto_big: {
+                '1': { bracket1: 0.395, bracket2_fix: 891, bracket2_rate: 0.099, bracket3: 0.248 }, // 1-2 CV
+                '3': { bracket1: 0.468, bracket2_fix: 1158, bracket2_rate: 0.082, bracket3: 0.275 }, // 3-5 CV
+                '5': { bracket1: 0.606, bracket2_fix: 1583, bracket2_rate: 0.079, bracket3: 0.343 }  // >5 CV
+            },
+            moto_small: {
+                rate: 0.315 // Flat rate
+            }
+        };
+
+        // Chart Instance
+        let myChart = null;
+
+        /**
+         * INITIALIZATION
+         */
+        window.onload = function() {
+            updateFormUI();
+            
+            // Check URL params for pre-fill
+            const urlParams = new URLSearchParams(window.location.search);
+            if(urlParams.has('d')) {
+                document.getElementById('distance').value = formatNumberStr(urlParams.get('d'));
+            }
+            
+            initChart();
+            calculate(); // Initial calc
+        };
+
+        /**
+         * UI LOGIC
+         */
+        function updateFormUI() {
+            const type = document.querySelector('input[name="vehicleType"]:checked').value;
+            const cvSelect = document.getElementById('fiscalCV');
+            const cvGroup = document.getElementById('cvGroup');
+
+            // Clear options
+            cvSelect.innerHTML = '';
+
+            if (type === 'moto_small') {
+                cvGroup.style.display = 'none';
+            } else {
+                cvGroup.style.display = 'block';
+                cvGroup.classList.add('fade-in'); // simplified animation
+                
+                const options = CV_OPTIONS[type];
+                options.forEach(opt => {
+                    const el = document.createElement('option');
+                    el.value = opt.value;
+                    el.textContent = opt.label;
+                    cvSelect.appendChild(el);
+                });
+            }
+            calculate();
+        }
+
+        function formatInputDistance(input) {
+            let val = input.value.replace(/\D/g, '');
+            if (val) {
+                input.value = new Intl.NumberFormat('fr-FR').format(val);
+            }
+        }
+
+        function formatInputMoney(input) {
+            let val = input.value.replace(/\D/g, '');
+            if (val) {
+                input.value = new Intl.NumberFormat('fr-FR').format(val);
+            }
+        }
+
+        function formatNumberStr(str) {
+            return new Intl.NumberFormat('fr-FR').format(str);
+        }
+
+        /**
+         * CORE CALCULATION LOGIC
+         */
+        function calculate() {
+            // 1. Get Inputs
+            const type = document.querySelector('input[name="vehicleType"]:checked').value;
+            const cv = document.getElementById('fiscalCV').value;
+            const distanceStr = document.getElementById('distance').value.replace(/\s/g, '');
+            const distance = parseFloat(distanceStr) || 0;
+            const days = parseFloat(document.getElementById('daysWorked').value) || 220;
+            const isElectric = document.getElementById('isElectric').checked;
+            const salaryStr = document.getElementById('salary').value.replace(/\s/g, '');
+            const salary = parseFloat(salaryStr) || 0;
+
+            let amount = 0;
+            let rateText = "";
+
+            // 2. Logic
+            if (type === 'moto_small') {
+                amount = distance * TAX_RATES.moto_small.rate;
+                rateText = `${TAX_RATES.moto_small.rate} € / km`;
+            } else {
+                const rates = TAX_RATES[type][cv];
+                
+                if (type === 'car') {
+                    if (distance <= 5000) {
+                        amount = distance * rates.bracket1;
+                        rateText = `d x ${rates.bracket1}`;
+                    } else if (distance <= 20000) {
+                        amount = (distance * rates.bracket2_rate) + rates.bracket2_fix;
+                        rateText = `(d x ${rates.bracket2_rate}) + ${rates.bracket2_fix}`;
+                    } else {
+                        amount = distance * rates.bracket3;
+                        rateText = `d x ${rates.bracket3}`;
+                    }
+                } else { // Moto big
+                    if (distance <= 3000) {
+                        amount = distance * rates.bracket1;
+                        rateText = `d x ${rates.bracket1}`;
+                    } else if (distance <= 6000) {
+                        amount = (distance * rates.bracket2_rate) + rates.bracket2_fix;
+                        rateText = `(d x ${rates.bracket2_rate}) + ${rates.bracket2_fix}`;
+                    } else {
+                        amount = distance * rates.bracket3;
+                        rateText = `d x ${rates.bracket3}`;
+                    }
+                }
+            }
+
+            // 3. Electric Bonus
+            if (isElectric) {
+                amount = amount * 1.20;
+                rateText += " (+20% élec)";
+            }
+
+            // 4. Update UI
+            animateValue(document.getElementById('resultAmount'), amount);
+            document.getElementById('rateApplied').textContent = `Formule : ${rateText}`;
+            
+            const daily = days > 0 ? amount / days : 0;
+            const monthly = amount / 12;
+            
+            document.getElementById('dailyAvg').textContent = formatCurrency(daily);
+            document.getElementById('monthlyAvg').textContent = formatCurrency(monthly);
+
+            // 5. Comparison Logic
+            updateComparison(amount, salary);
+
+            // 6. Update Chart
+            updateChart(amount, salary);
+        }
+
+        function updateComparison(realAmount, salary) {
+            const compSection = document.getElementById('comparisonSection');
+            const recText = document.getElementById('recommendation');
+            const savingsBar = document.getElementById('savingsBar');
+
+            if (!salary || salary === 0) {
+                compSection.classList.add('hidden');
+                return;
+            }
+
+            compSection.classList.remove('hidden');
+            
+            // Standard 10% logic (capped at 14,171€ for 2024 incomes - usually checked)
+            // Min deduction 495€
+            let standardDeduction = salary * 0.10;
+            if (standardDeduction < 495) standardDeduction = 495;
+            if (standardDeduction > 14171) standardDeduction = 14171;
+
+            document.getElementById('compReal').textContent = formatCurrency(realAmount);
+            document.getElementById('compStandard').textContent = formatCurrency(standardDeduction);
+
+            const diff = realAmount - standardDeduction;
+
+            if (diff > 0) {
+                recText.innerHTML = `✅ Choisissez les <span class="text-success">FRAIS RÉELS</span>. Gain estimé sur la base imposable : ${formatCurrency(diff)}.`;
+                savingsBar.style.width = "100%";
+                savingsBar.style.backgroundColor = "var(--success)";
+            } else {
+                recText.innerHTML = `⚠️ Gardez la déduction <span class="text-warning">FORFAITAIRE 10%</span>. Les frais réels sont inférieurs de ${formatCurrency(Math.abs(diff))}.`;
+                savingsBar.style.width = "30%";
+                savingsBar.style.backgroundColor = "var(--warning)";
+            }
+        }
+
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(num);
+        }
+
+        function animateValue(obj, end) {
+            const duration = 500;
+            const start = parseFloat(obj.getAttribute('data-val')) || 0;
+            // Simple hack to store previous value
+            obj.setAttribute('data-val', end);
+            
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = start + progress * (end - start);
+                obj.innerHTML = formatCurrency(current);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        /**
+         * CHART.JS
+         */
+        function initChart() {
+            const ctx = document.getElementById('expenseChart').getContext('2d');
+            
+            // Gradient for chart
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(102, 126, 234, 0.8)');
+            gradient.addColorStop(1, 'rgba(118, 75, 162, 0.1)');
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Frais Réels', 'Standard 10%'],
+                    datasets: [{
+                        label: 'Déduction (€)',
+                        data: [0, 0],
+                        backgroundColor: [
+                            '#4facfe',
+                            'rgba(255, 255, 255, 0.1)'
+                        ],
+                        borderColor: [
+                            '#00f2fe',
+                            'rgba(255, 255, 255, 0.3)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 5,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: '#fff',
+                            bodyColor: '#ccc',
+                            padding: 10,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'rgba(255, 255, 255, 0.5)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'rgba(255, 255, 255, 0.8)' }
+                        }
+                    },
+                    animation: {
+                        duration: 500
+                    }
+                }
+            });
+        }
+
+        function updateChart(real, salary) {
+            if (!myChart) return;
+            
+            let standard = 0;
+            if(salary > 0) {
+                 standard = Math.min(Math.max(salary * 0.10, 495), 14171);
+            }
+
+            myChart.data.datasets[0].data = [real, standard];
+            
+            // Color update logic
+            if(real >= standard) {
+                myChart.data.datasets[0].backgroundColor = ['#43e97b', 'rgba(255, 255, 255, 0.1)'];
+                myChart.data.datasets[0].borderColor = ['#38f9d7', 'rgba(255, 255, 255, 0.3)'];
+            } else {
+                myChart.data.datasets[0].backgroundColor = ['#f5576c', '#43e97b'];
+                myChart.data.datasets[0].borderColor = ['#f093fb', '#38f9d7'];
+            }
+
+            myChart.update();
+        }
+
+        /**
+         * EXPORT & SHARE
+         */
+        function shareResult() {
+            const dist = document.getElementById('distance').value.replace(/\s/g, '');
+            const url = `${window.location.origin}${window.location.pathname}?d=${dist}`;
+            
+            navigator.clipboard.writeText(url).then(() => {
+                const btn = document.querySelector('.btn-outline');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copié !';
+                setTimeout(() => btn.innerHTML = originalHtml, 2000);
+            });
+        }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Colors
+            const primaryColor = [102, 126, 234]; 
+            const textColor = [40, 40, 40];
+
+            // Header
+            doc.setFillColor(...primaryColor);
+            doc.rect(0, 0, 210, 40, 'F');
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.setTextColor(255, 255, 255);
+            doc.text("Rapport Frais Kilométriques 2025", 105, 25, null, null, "center");
+
+            // Info Section
+            doc.setFontSize(12);
+            doc.setTextColor(...textColor);
+            doc.setFont("helvetica", "normal");
+            
+            let y = 60;
+            const lineH = 10;
+
+            const resultText = document.getElementById('resultAmount').innerText;
+            const distance = document.getElementById('distance').value;
+            const vehicleType = document.querySelector('input[name="vehicleType"]:checked').value === 'car' ? 'Voiture' : 'Deux-roues';
+            const cv = document.getElementById('fiscalCV').options[document.getElementById('fiscalCV').selectedIndex]?.text || 'N/A';
+            
+            doc.text(`Date du calcul : ${new Date().toLocaleDateString('fr-FR')}`, 20, y);
+            y += lineH * 2;
+
+            doc.setFont("helvetica", "bold");
+            doc.text("Détails du véhicule :", 20, y);
+            doc.setFont("helvetica", "normal");
+            y += lineH;
+            doc.text(`• Type : ${vehicleType}`, 30, y);
+            y += lineH;
+            doc.text(`• Puissance : ${cv}`, 30, y);
+            y += lineH;
+            doc.text(`• Distance déclarée : ${distance} km`, 30, y);
+            y += lineH;
+            const elec = document.getElementById('isElectric').checked ? "Oui (+20%)" : "Non";
+            doc.text(`• Véhicule électrique : ${elec}`, 30, y);
+
+            y += lineH * 2;
+            
+            // Result Box
+            doc.setDrawColor(...primaryColor);
+            doc.setLineWidth(1);
+            doc.rect(20, y, 170, 40);
+            
+            doc.setFontSize(16);
+            doc.setTextColor(...primaryColor);
+            doc.text("Montant Total Déductible", 105, y + 15, null, null, "center");
+            doc.setFontSize(24);
+            doc.setFont("helvetica", "bold");
+            doc.text(resultText, 105, y + 30, null, null, "center");
+
+            // Footer
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.setFont("helvetica", "italic");
+            doc.text("Ce document est une estimation basée sur le barème fiscal officiel.", 105, 280, null, null, "center");
+            doc.text("Conservez vos justificatifs de déplacements.", 105, 285, null, null, "center");
+
+            doc.save("frais-kilometriques-2025.pdf");
+        }
+    </script>
+</body>
+</html>
